@@ -13,7 +13,15 @@ from urllib.parse import urlsplit
 BASE_DIR = Path(__file__).resolve().parent
 BLOCKLIST_PATH = BASE_DIR / "blocklist.txt"
 MAX_REQUEST_BYTES = 4096
-STATIC_FILES = {"/", "/index.html", "/app.js", "/styles.css"}
+STATIC_FILES = {
+    "/",
+    "/index.html",
+    "/app.js",
+    "/styles.css",
+    "/favicon.svg",
+    "/robots.txt",
+    "/sitemap.xml",
+}
 LOGGER = logging.getLogger("linkguard")
 
 

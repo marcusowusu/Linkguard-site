@@ -84,6 +84,18 @@ class ApiTests(unittest.TestCase):
         else:
             self.fail("The blocklist must not be served as a static file.")
 
+    def test_seo_assets_are_served(self):
+        for path, expected in (
+            ("/robots.txt", "Sitemap: https://linkguardsite.netlify.app/sitemap.xml"),
+            ("/sitemap.xml", "<loc>https://linkguardsite.netlify.app/</loc>"),
+            ("/favicon.svg", "<svg"),
+            ("/", 'property="og:title"'),
+        ):
+            with self.subTest(path=path):
+                with urlopen(self.base_url + path, timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(expected, response.read().decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

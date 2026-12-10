@@ -8,6 +8,7 @@ A web app that checks URLs for common phishing warning signs and compares their 
 - Shows a risk score with explanations for detected warnings.
 - Checks domains against an editable local blocklist.
 - Keeps the five most recent scans in browser storage.
+- Includes search metadata, a favicon, and crawler discovery files.
 
 ## Run locally
 
