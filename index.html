@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="Check a link for common phishing warning signs and a match in your local blocklist.">
+  <title>Linkguard — Phishing Link Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Linkguard home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 26 7v7.7c0 6.7-4.3 11.6-10 14.3-5.7-2.7-10-7.6-10-14.3V7l10-3.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m11.5 15.8 3 3 6.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>linkguard<span class="brand-period">.</span></span>
+      </a>
+      <div class="privacy-note"><span class="privacy-dot"></span> Private by design</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LINK SAFETY CHECK</div>
+        <h1 id="page-title">Pause before<br><span>you click.</span></h1>
+        <p class="intro-copy">A quick, clear check for common phishing red flags. Paste a link to see what stands out.</p>
+      </section>
+
+      <section class="checker-card" aria-label="Link checker">
+        <form id="scan-form" novalidate>
+          <label for="url-input">Link to check</label>
+          <div class="input-row">
+            <div class="url-field">
+              <svg class="link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m8 12 4-4M6.7 13.3l-1 1a3 3 0 0 1-4.2-4.2l3-3a3 3 0 0 1 4.2 0m5.6-.4 1-1a3 3 0 0 1 4.2 4.2l-3 3a3 3 0 0 1-4.2 0" transform="translate(1 0)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Paste a URL, e.g. https://example.com" aria-describedby="input-hint form-error">
+            </div>
+            <button class="scan-button" type="submit">
+              <span>Check link</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="form-meta">
+            <span id="input-hint">URL patterns are checked here; only the hostname goes to your local blocklist.</span>
+            <span id="form-error" class="form-error" role="alert"></span>
+          </div>
+        </form>
+
+        <div id="report" class="report" aria-live="polite" aria-atomic="true">
+          <div class="empty-report">
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="1.6"/><path d="m20 20 6 6M14 10v5m0 3h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>Your report will appear here</strong>
+              <p>We’ll explain any warning signs we find.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="backend-status" class="backend-status" role="status" aria-live="polite" hidden></div>
+        <div class="trust-footnote">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 13 3.6v3.8c0 3.3-2.1 5.7-5 7.1-2.9-1.4-5-3.8-5-7.1V3.6l5-1.8Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.8 7.8 1.5 1.5 3-3.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>The full link stays in your browser. Only its hostname is checked against your local list.</span>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <div class="section-kicker">ON THIS DEVICE</div>
+            <h2 id="history-title">Recent checks <span id="history-count" class="history-count">0</span></h2>
+          </div>
+          <button id="clear-history" class="clear-button" type="button" hidden>Clear history</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="history-empty">Your recent checks will show up here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Linkguard <span class="brand-period">·</span> A first line of caution, not a guarantee.</span>
+      <span class="footer-local"><span class="privacy-dot"></span> Runs locally</span>
+    </footer>
+  </div>
+</body>
+</html>
