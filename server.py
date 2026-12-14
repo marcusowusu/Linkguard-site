@@ -1,4 +1,4 @@
-"""Local web server and blocklist API for Linkguard."""
+"""Local web server and blocklist API for LinkGuardGH."""
 
 import argparse
 import ipaddress
@@ -97,7 +97,7 @@ def check_blocklist(value: str, blocklist_path: Path = BLOCKLIST_PATH) -> str | 
     return None
 
 
-class LinkguardRequestHandler(SimpleHTTPRequestHandler):
+class LinkGuardGHRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(BASE_DIR), **kwargs)
 
@@ -180,21 +180,21 @@ class LinkguardRequestHandler(SimpleHTTPRequestHandler):
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), LinkguardRequestHandler)
+    return ThreadingHTTPServer((host, port), LinkGuardGHRequestHandler)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run Linkguard and its local blocklist API.")
+    parser = argparse.ArgumentParser(description="Run LinkGuardGH and its local blocklist API.")
     parser.add_argument("--port", type=int, default=8000, help="Local port (default: 8000)")
     args = parser.parse_args()
 
     server = create_server(port=args.port)
-    print("Linkguard is running at http://127.0.0.1:" + str(args.port))
+    print("LinkGuardGH is running at http://127.0.0.1:" + str(args.port))
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping Linkguard.")
+        print("\nStopping LinkGuardGH.")
     finally:
         server.server_close()
 

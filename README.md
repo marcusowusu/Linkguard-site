@@ -1,6 +1,6 @@
-# Phishing Link Checker
+# LinkGuardGH
 
-A web app that checks URLs for common phishing warning signs and compares their domains with a local blocklist.
+LinkGuardGH - Check if a link is safe in Ghana. A web app that checks URLs for common phishing warning signs and compares their domains with a local blocklist.
 
 ## Features
 

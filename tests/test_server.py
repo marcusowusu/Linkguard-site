@@ -86,10 +86,12 @@ class ApiTests(unittest.TestCase):
 
     def test_seo_assets_are_served(self):
         for path, expected in (
-            ("/robots.txt", "Sitemap: https://linkguardsite.netlify.app/sitemap.xml"),
-            ("/sitemap.xml", "<loc>https://linkguardsite.netlify.app/</loc>"),
+            ("/robots.txt", "Sitemap: https://linkguardgh.netlify.app/sitemap.xml"),
+            ("/sitemap.xml", "<loc>https://linkguardgh.netlify.app/</loc>"),
             ("/favicon.svg", "<svg"),
             ("/", 'property="og:title"'),
+            ("/", "<title>LinkGuardGH - Check if a link is safe in Ghana</title>"),
+            ("/", '<h1 id="page-title">LinkGuardGH -<br><span>Check if a link is safe in Ghana</span></h1>'),
         ):
             with self.subTest(path=path):
                 with urlopen(self.base_url + path, timeout=3) as response:

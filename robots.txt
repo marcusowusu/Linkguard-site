@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://linkguardsite.netlify.app/sitemap.xml
+Sitemap: https://linkguardgh.netlify.app/sitemap.xml
